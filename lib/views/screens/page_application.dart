@@ -32,14 +32,10 @@ class _LoanApplicationScreenState extends State<ApplicationScreen>
 
   // Predefined loan amounts
   final List<String> _loanAmounts = const [
+    '20,000 TZS',
+    '30,000 TZS',
+    '40,000 TZS',
     '50,000 TZS',
-    '100,000 TZS',
-    '200,000 TZS',
-    '500,000 TZS',
-    '1,000,000 TZS',
-    '2,000,000 TZS',
-    '5,000,000 TZS',
-    '10,000,000 TZS',
   ];
 
   @override

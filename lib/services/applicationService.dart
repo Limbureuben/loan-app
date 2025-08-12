@@ -7,7 +7,8 @@ import 'package:image_picker/image_picker.dart';
 
 class LoanService {
   static const String _endpoint = '/api/apply-loan/';
-  static const String baseUrl  = 'http://192.168.100.142:8000';
+  static const String baseUrl  = 'http://192.168.224.163:8000';
+  
 
   static Future<bool> submitLoanApplication({
     required String amount,
@@ -20,7 +21,7 @@ class LoanService {
 
     var request = http.MultipartRequest(
       'POST',
-      Uri.parse('http://192.168.100.142:8000$_endpoint'),
+      Uri.parse('http://172.16.28.149:8000$_endpoint'),
     );
 
     // Use Bearer instead of Token unless your backend expects otherwise
@@ -78,43 +79,92 @@ class LoanService {
 
 
 
-  Future<String> uploadReceipt(String loanId, XFile receiptFile) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final accessToken = prefs.getString('access_token');
+  // Future<String> uploadReceipt(String loanId, XFile receiptFile) async {
+  //   try {
+  //     final prefs = await SharedPreferences.getInstance();
+  //     final accessToken = prefs.getString('access_token');
 
-      if (accessToken == null) {
-        throw Exception('User not authenticated');
-      }
+  //     if (accessToken == null) {
+  //       throw Exception('User not authenticated');
+  //     }
 
-      var request = http.MultipartRequest(
-        'POST',
-        Uri.parse('$baseUrl/api/loans/$loanId/receipt/'), // Adjust endpoint as needed
-      );
+  //     var request = http.MultipartRequest(
+  //       'POST',
+  //       Uri.parse('$baseUrl/api/loans/$loanId/receipt/'), // Adjust endpoint as needed
+  //     );
 
-      // Add authorization header (consistent with your existing style)
-      request.headers['Authorization'] = 'Bearer $accessToken';
+  //     // Add authorization header (consistent with your existing style)
+  //     request.headers['Authorization'] = 'Bearer $accessToken';
 
-      // Add the receipt file
-      request.files.add(await http.MultipartFile.fromPath(
-        'receipt', // Field name should match your API
-        receiptFile.path,
-      ));
+  //     // Add the receipt file
+  //     request.files.add(await http.MultipartFile.fromPath(
+  //       'receipt', // Field name should match your API
+  //       receiptFile.path,
+  //     ));
 
-      var response = await request.send();
-      final respStr = await response.stream.bytesToString();
+  //     var response = await request.send();
+  //     final respStr = await response.stream.bytesToString();
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        // Parse the response to get the receipt URL
-        final responseData = json.decode(respStr);
-        return responseData['receipt_url']; // Adjust based on your API response
-      } else {
-        throw Exception('Failed to upload receipt: ${response.statusCode} - $respStr');
-      }
-    } catch (e) {
-      throw Exception('Failed to upload receipt: $e');
+  //     if (response.statusCode == 200 || response.statusCode == 201) {
+  //       // Parse the response to get the receipt URL
+  //       final responseData = json.decode(respStr);
+  //       return responseData['receipt_url']; // Adjust based on your API response
+  //     } else {
+  //       throw Exception('Failed to upload receipt: ${response.statusCode} - $respStr');
+  //     }
+  //   } catch (e) {
+  //     throw Exception('Failed to upload receipt: $e');
+  //   }
+  // }
+
+
+
+
+  Future<String> uploadReceipt(XFile receiptFile) async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    final accessToken = prefs.getString('access_token');
+
+    if (accessToken == null) {
+      throw Exception('User not authenticated');
     }
+
+    var request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$baseUrl/api/loan-applications/upload-receipt/'),
+    );
+
+    // Add authorization header
+    request.headers['Authorization'] = 'Bearer $accessToken';
+
+    // Add the receipt image file
+    request.files.add(await http.MultipartFile.fromPath(
+      'receipt_image',  // Field name your API expects
+      receiptFile.path,
+    ));
+
+    var response = await request.send();
+    final respStr = await response.stream.bytesToString();
+
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      final responseData = json.decode(respStr);
+
+      final receiptUrl = responseData['receipt_url'];
+      if (receiptUrl != null && receiptUrl is String && receiptUrl.isNotEmpty) {
+        return receiptUrl;
+      } else {
+        throw Exception('Receipt URL missing or invalid in response.');
+      }
+    } else {
+      throw Exception('Failed to upload receipt: ${response.statusCode} - $respStr');
+    }
+  } catch (e) {
+    throw Exception('Failed to upload receipt: $e');
   }
+}
+
+
+
 
   String formatLoanAmount(dynamic amount) {
     try {

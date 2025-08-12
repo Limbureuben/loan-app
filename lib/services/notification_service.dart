@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationService {
-  final String baseUrl = "http://192.168.100.142:8000"; // Your backend URL
+  final String baseUrl = "http://192.168.224.163:8000"; // Your backend URL
 
   Future<List<Map<String, dynamic>>> fetchNotifications() async {
     final prefs = await SharedPreferences.getInstance();
@@ -39,7 +39,6 @@ class NotificationService {
       },
       body: json.encode({
         'message': message,
-        // no receiver needed for user; backend assigns admin as receiver automatically
       }),
     );
     return response.statusCode == 201;

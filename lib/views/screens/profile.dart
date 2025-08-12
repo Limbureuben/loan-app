@@ -501,24 +501,112 @@ class _ProfilePageState extends State<ProfilePage> {
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
-    }
-    if (errorMessage.isNotEmpty) {
-      return Scaffold(
-        body: Center(child: Text(errorMessage)),
-      );
-    }
+  // @override
+  // Widget build(BuildContext context) {
+  //   if (_isLoading) {
+  //     return const Scaffold(
+  //       body: Center(child: CircularProgressIndicator()),
+  //     );
+  //   }
+  //   if (errorMessage.isNotEmpty) {
+  //     return Scaffold(
+  //       body: Center(child: Text(errorMessage)),
+  //     );
+  //   }
 
+  //   return Scaffold(
+  //     backgroundColor: Colors.grey[100],
+  //     body: CustomScrollView(
+  //       slivers: [
+  //         SliverAppBar(
+  //           expandedHeight: 250,
+  //           floating: false,
+  //           pinned: true,
+  //           flexibleSpace: FlexibleSpaceBar(
+  //             title: Text(
+  //               'My Profile',
+  //               style: GoogleFonts.poppins(
+  //                 color: Colors.white,
+  //                 fontWeight: FontWeight.w600,
+  //                 shadows: [
+  //                   Shadow(
+  //                     color: const Color(0xFF34BB78).withOpacity(0.3),
+  //                     blurRadius: 4,
+  //                     offset: const Offset(0, 2),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //             centerTitle: true,
+  //             background: Stack(
+  //               fit: StackFit.expand,
+  //               children: [
+  //                 Image.asset(
+  //                   'assets/images/illution.png',
+  //                   fit: BoxFit.cover,
+  //                 ),
+  //                 Container(
+  //                   decoration: BoxDecoration(
+  //                     gradient: LinearGradient(
+  //                       begin: Alignment.bottomCenter,
+  //                       end: Alignment.topCenter,
+  //                       colors: [
+  //                         Colors.black.withOpacity(0.7),
+  //                         Colors.transparent,
+  //                       ],
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           ),
+  //           actions: [
+  //             IconButton(
+  //               icon: Icon(_isEditing ? Icons.check : Icons.edit),
+  //               onPressed: () {
+  //                 setState(() {
+  //                   _isEditing = !_isEditing;
+  //                 });
+  //               },
+  //             ),
+  //           ],
+  //         ),
+  //         SliverList(
+  //           delegate: SliverChildListDelegate([
+  //             _buildProfileHeader(),
+  //             _buildProfileSection(),
+  //             _buildStatsSection(),
+  //             _buildRecentActivity(),
+  //           ]),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+
+
+  @override
+Widget build(BuildContext context) {
+  if (_isLoading) {
+    return const Scaffold(
+      body: Center(child: CircularProgressIndicator()),
+    );
+  }
+  if (errorMessage.isNotEmpty) {
     return Scaffold(
+      body: Center(child: Text(errorMessage)),
+    );
+  }
+
+  return WillPopScope(
+    onWillPop: () async => false,
+    child: Scaffold(
       backgroundColor: Colors.grey[100],
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
+            automaticallyImplyLeading: false,
             expandedHeight: 250,
             floating: false,
             pinned: true,
@@ -581,8 +669,10 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
+
 
   Widget _buildProfileHeader() {
     return Container(
@@ -770,7 +860,7 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildStatItem(totalApproved, 'Loans Success'),
+          _buildStatItem(totalApproved, 'Loans Accepted'),
           _buildStatItem(totalLoans, 'Total Loans'),
           _buildStatItem(totalRejected, 'Loans Rejected'),
         ],
@@ -820,8 +910,8 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget _buildRecentActivity() {
     final List<Map<String, dynamic>> activities = [
       {'title': 'Loan Approved', 'date': 'Today', 'amount': '\Tsh ${moneyApproved}', 'icon': Icons.check_circle, 'color': Colors.green},
-      {'title': 'Payment Received', 'date': 'Yesterday', 'amount': '\Tsh ${moneyPending}', 'icon': Icons.account_balance_wallet, 'color': Colors.blue},
-      {'title': 'New Application', 'date': '2 days ago', 'amount': '\Tsh ${moneyRejected}', 'icon': Icons.description, 'color': Colors.orange},
+      {'title': 'Money Pending', 'date': 'Yesterday', 'amount': '\Tsh ${moneyPending}', 'icon': Icons.account_balance_wallet, 'color': Colors.blue},
+      {'title': 'Money Rejected', 'date': '2 days ago', 'amount': '\Tsh ${moneyRejected}', 'icon': Icons.description, 'color': Colors.orange},
     ];
 
     return Padding(

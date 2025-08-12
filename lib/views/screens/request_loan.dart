@@ -871,8 +871,9 @@ class _LoanSelectionPageState extends State<LoanSelectionPage>
             onApply: _navigateToLoanApplication,
           ),
           const RepaymentPage(),
-          const SettingsPage(),
+          
           const ProfilePage(),
+          const SettingsPage(),
         ],
       ),
       bottomNavigationBar: _buildBottomBar(),
@@ -907,14 +908,14 @@ class _LoanSelectionPageState extends State<LoanSelectionPage>
           label: 'Repayment',
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.settings),
-          activeIcon: Icon(Icons.settings),
-          label: 'Settings',
-        ),
-        BottomNavigationBarItem(
           icon: Icon(Icons.person_outline),
           activeIcon: Icon(Icons.person),
           label: 'Profile',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.settings),
+          activeIcon: Icon(Icons.settings),
+          label: 'Settings',
         ),
       ],
     );
@@ -935,6 +936,9 @@ class _LoanContentPage extends StatelessWidget {
     required this.pulseAnimation,
     required this.onApply,
   });
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -957,6 +961,13 @@ class _LoanContentPage extends StatelessWidget {
                   pinned: true,
                   elevation: 0,
                   backgroundColor: Colors.transparent,
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back),
+                    color: LoanSelectionPage.mainColor,
+                    onPressed: () {
+                      //nothing to happen
+                    },
+                  ),
                   flexibleSpace: FlexibleSpaceBar(
                     title: Text(
                       'Loan Services',
@@ -1027,6 +1038,8 @@ class _LoanContentPage extends StatelessWidget {
       ),
     );
   }
+
+
 
   Widget _buildHeaderCard(BuildContext context) {
     return ScaleTransition(
